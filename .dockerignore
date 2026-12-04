@@ -1,0 +1,10 @@
+
+.venv/
+venv/
+__pycache__/
+.git/
+.ipynb_checkpoints/
+*.pyc
+.env
+code.ipynb
+Demo_IO_Images/
