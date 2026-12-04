@@ -1,4 +1,4 @@
-import argparse
+﻿import argparse
 import torch
 from torch.utils.data import DataLoader
 import torch.optim as optim
@@ -71,7 +71,6 @@ def main():
     save_dir = Path('experiment') / args.experiment
     save_dir.mkdir(exist_ok=True, parents=True)
 
-    #Save argument values
     with open(save_dir / 'args.txt', 'w') as args_file:
         for key, value in vars(args).items():
             args_file.write(f'{key}: {value}\n')
@@ -180,8 +179,7 @@ def main():
                 output = torch.cat([content_batch, style_batch, g], dim=0)
                 save_image(output, save_dir / f'output_{epoch+1}.png', nrow=args.batch_size)
 
-
-
-
 if __name__ == '__main__':
     main()
+
+

@@ -81,7 +81,6 @@ def adaptive_instance_normalization(content_feat, style_feat):
     return normalized_content_feat * style_std.expand(size) + style_mean.expand(size)
 
 def calc_mean_std(feat, eps=1e-5):
-    # [batch size, channels, h, w]
     size = feat.size()
     assert (len(size) == 4)
     batch_size, channels = size[:2]

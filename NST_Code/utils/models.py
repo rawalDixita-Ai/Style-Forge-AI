@@ -119,8 +119,3 @@ class Decoder(nn.Module):
 
     def forward(self, input):
         return self.net(input)
-
-
-
-
-

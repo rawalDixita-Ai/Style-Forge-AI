@@ -11,13 +11,12 @@ from PIL import Image
 from torchvision import transforms
 import io
 
-# Import your existing AdaIN code
 from utils.models import VGGEncoder, Decoder
 from utils.utils import adaptive_instance_normalization, calc_mean_std, sharpen_image
 
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'supersecretkey'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-change-me')
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg'}
 Bootstrap(app)
@@ -50,7 +49,6 @@ decoder.load_state_dict(torch.load(os.path.join(BASE_DIR, 'experiment', 'final_e
 encoder.eval()
 decoder.eval()
 
-# Cache for pre-computed style features: key -> style feature tensor
 STYLE_FEATURE_CACHE = {}
 
 def allowed_file(filename):
@@ -88,7 +86,6 @@ def style_transfer(content_image, style_image, encoder, decoder, alpha, device,
                    cached_style_feats=None, image_size=512):
     content_tensor = style_transform_tensor(content_image, image_size)
 
-    # Use cached style features when available (preset / reused styles).
     if cached_style_feats is not None:
         style_feats = cached_style_feats.to(device)
     else:
@@ -166,7 +163,6 @@ def index():
                 alpha = float(form.alpha.data)
                 image_size = int(form.image_size.data)
 
-                # Use cached style features when the same style is reused.
                 cached_style_feats = get_cached_style_features(style_filename, style_image, encoder)
 
                 stylized_image = style_transfer(content_image, style_image, encoder, decoder,
@@ -204,9 +200,3 @@ if __name__ == '__main__':
     from werkzeug.serving import run_simple
     port = int(os.environ.get('PORT', 7860))
     run_simple('0.0.0.0', port, app, use_reloader=False, use_debugger=True)
-
-
-
-
-
-
